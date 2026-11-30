@@ -174,7 +174,7 @@ newsletter = page('This month: the Great Drop Test, a feather on the Moon, and s
          h('On the way', 22) +
          p('<strong>Bobbin’s Feelings Pocket</strong> (five new stories about big feelings), <strong>Shiva and the River from the Sky</strong> and '
            '<strong>Shabari’s Forest Welcome</strong> (tales from the Ramayana) are coming soon. We’re also preparing '
-           '<strong>Women Who Asked Big Questions</strong>, with the stories of Marie Curie, Jane Goodall and Katherine Johnson in one book. '
+           '<strong>Women Who Asked Big Questions</strong>, with the stories of Marie Curie, Katherine Johnson, Jane Goodall and Mae Jemison in one book. '
            'We’ll tell you here first when each one is ready.', 16), C['lav_soft']),
     card(kicker('Read next') + h('Two books about falling apples and faraway moons', 22) + books_row([
         (f'{IMG}/cover-isaac-newton.jpg', 'Isaac Newton', 'A falling apple, a big question, and the idea of gravity.', utm('/books/isaac-newton/', c)),
