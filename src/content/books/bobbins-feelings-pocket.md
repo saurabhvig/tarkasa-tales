@@ -12,8 +12,10 @@ ageMin: 4
 ageMax: 8
 language: English
 pageCount: 82
-formats: [Paperback]
-status: coming-soon
+formats: [Paperback, Kindle eBook]
+asin: "B0HTDZSRDN"            # paperback (KDP Bookshelf, live 1 Dec 2026)
+kindleAsin: "B0H9HYZLVV"      # Kindle eBook (used for Amazon.in)
+status: published
 featured: true
 video: /videos/bobbins-feelings-pocket.mp4
 videoDescription: "A play-along video: guess how Bobbin feels when her tower crashes, show how big a feeling is (acorn, apple or pumpkin), breathe along with Bun-and-Soup Breath, and meet Bobbin’s five pocket treasures, ending with The feeling is allowed. Hurting is not. And mistakes can be mended."

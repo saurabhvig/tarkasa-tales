@@ -15,7 +15,9 @@ pageCount: 88
 storyCount: 4
 isbn: "9798147629581"
 formats: [Paperback, Kindle eBook]
-status: coming-soon
+asin: "B0HTFPRDSD"            # paperback (KDP Bookshelf, live 1 Dec 2026)
+kindleAsin: "B0HRC1QY4L"      # Kindle eBook (used for Amazon.in)
+status: published
 featured: true
 topics: [women-in-science, space-astronomy, nature-animals, physics-discoveries]
 qualities: [curiosity, perseverance, confidence]
@@ -52,4 +54,4 @@ Each story takes about five minutes to read aloud, so one story makes a good bed
 
 **Inside you’ll also find:** a page for grown-ups after every story, with a short biography, a timeline and questions to talk about together; a “Words to know” page; eight simple activities to try (two for each scientist); and a “My big question” page for your child.
 
-The four stories are also available separately.
+Each of the four stories is also available as its own book.

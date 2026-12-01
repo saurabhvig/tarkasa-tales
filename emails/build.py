@@ -151,7 +151,7 @@ welcome = page('Your first two free printables are inside, plus what to expect e
 
 # ---------- 3. First monthly newsletter (December 2026) ----------
 c = '2026-12'
-newsletter = page('This month: the Great Drop Test, a feather on the Moon, and six new free printables.', 'Learning Club, December', [
+newsletter = page('This month: the Great Drop Test, a feather on the Moon, two new books and six new free printables.', 'Learning Club, December', [
     card(greeting() +
          p('Welcome to the very first Learning Club email! This month is all about a question children ask the moment they can let go of a spoon: '
            '<strong>why do things fall down?</strong>')),
@@ -171,11 +171,14 @@ newsletter = page('This month: the Great Drop Test, a feather on the Moon, and s
            'You can now filter every printable by age, collection and topic.') +
          button(utm('/activities/', c), 'Browse all free printables', C['plum']) +
          p('&nbsp;', 8) +
-         h('On the way', 22) +
-         p('<strong>Bobbin’s Feelings Pocket</strong> (five new stories about big feelings), <strong>Shiva and the River from the Sky</strong> and '
-           '<strong>Shabari’s Forest Welcome</strong> (tales from the Ramayana) are coming soon. We’re also preparing '
-           '<strong>Women Who Asked Big Questions</strong>, with the stories of Marie Curie, Katherine Johnson, Jane Goodall and Mae Jemison in one book. '
-           'We’ll tell you here first when each one is ready.', 16), C['lav_soft']),
+         h('Two new books', 22) +
+         p('<strong>Bobbin’s Feelings Pocket</strong>: five new stories about big feelings (angry, worried, sad, scared and jealous). '
+           '<strong>Women Who Asked Big Questions</strong>: the true stories of Marie Curie, Katherine Johnson, Jane Goodall and Mae Jemison in one book. '
+           'Both are out now in paperback and Kindle.', 16) +
+         button(utm('/books/bobbins-feelings-pocket/', c), 'See Bobbin’s Feelings Pocket', C['yellow'], C['deep']) + p('&nbsp;', 6) +
+         button(utm('/books/women-who-asked-big-questions/', c), 'See Women Who Asked Big Questions', C['yellow'], C['deep']) + p('&nbsp;', 8) +
+         p('<strong>Coming soon:</strong> <strong>Shiva and the River from the Sky</strong> and <strong>Shabari’s Forest Welcome</strong>, two tales from the Ramayana. '
+           'We’ll tell you here first when they’re ready.', 16), C['lav_soft']),
     card(kicker('Read next') + h('Two books about falling apples and faraway moons', 22) + books_row([
         (f'{IMG}/cover-isaac-newton.jpg', 'Isaac Newton', 'A falling apple, a big question, and the idea of gravity.', utm('/books/isaac-newton/', c)),
         (f'{IMG}/cover-galileo-galilei.jpg', 'Galileo Galilei', 'Look, measure, then look again: the Moon has mountains!', utm('/books/galileo-galilei/', c))])),
