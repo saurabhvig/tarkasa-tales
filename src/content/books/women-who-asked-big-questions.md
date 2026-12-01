@@ -23,6 +23,8 @@ amazon:
   nl: "https://www.amazon.nl/dp/B0HRC1QY4L"
 status: published
 featured: true
+video: /videos/women-who-asked-big-questions.mp4
+videoDescription: "Pictures from the four stories: little Manya full of questions and Marie Curie winning a second Nobel Prize, Katherine Johnson counting everything and checking the numbers for John Glenn, Jane Goodall waiting for a hen to lay an egg and watching a chimpanzee make a tool, and Mae Jemison dreaming of being a scientist and being chosen by NASA, ending with the cover: four true stories in one book."
 topics: [women-in-science, space-astronomy, nature-animals, physics-discoveries]
 qualities: [curiosity, perseverance, confidence]
 learningOutcomes:
