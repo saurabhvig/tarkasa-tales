@@ -15,6 +15,7 @@ pageCount: 82
 formats: [Paperback, Kindle eBook]
 asin: "B0HTDZSRDN"            # paperback (KDP Bookshelf, live 1 Dec 2026)
 kindleAsin: "B0H9HYZLVV"      # Kindle eBook (used for Amazon.in)
+isbn: "9798147619230"
 status: published
 featured: true
 video: /videos/bobbins-feelings-pocket.mp4
