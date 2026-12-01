@@ -1,11 +1,14 @@
 ---
 /** "What's inside every book" strip — the back-matter every Big Questions book includes. */
-interface Props { heading?: 'h2' | 'h3'; title?: string }
-const { heading = 'h2', title = 'What’s inside every Big Questions book' } = Astro.props;
+interface Props { heading?: 'h2' | 'h3'; title?: string; stories?: number }
+const { heading = 'h2', title = 'What’s inside every Big Questions book', stories = 1 } = Astro.props;
+const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const H = heading;
 const items = [
-  ['A true story', 'The real life of a real scientist, starting with the child they once were.', 'bg-mint-soft'],
-  ['For grown-ups', 'A short biography and timeline, with the sources used.', 'bg-lavender-soft'],
+  stories > 1
+    ? [`${words[stories] ?? stories} true stories`, 'The real lives of real scientists, each starting with the child they once were.', 'bg-mint-soft']
+    : ['A true story', 'The real life of a real scientist, starting with the child they once were.', 'bg-mint-soft'],
+  ['For grown-ups', stories > 1 ? 'After every story: a short biography, a timeline and questions to talk about.' : 'A short biography and timeline, with the sources used.', 'bg-lavender-soft'],
   ['Words to know', 'A picture glossary of new words, like “experiment” or “orbit”.', 'bg-yellow-soft'],
   ['Be a curious scientist', 'Simple activities to try at home, plus a “My big question” page.', 'bg-coral-soft'],
 ];

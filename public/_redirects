@@ -12,3 +12,6 @@
 # Short address for the free printables
 /resources/ /activities/ 301
 /resources /activities/ 301
+# The omnibus edition now has its own book page
+/editions/women-who-asked-big-questions/ /books/women-who-asked-big-questions/ 301
+/editions/women-who-asked-big-questions /books/women-who-asked-big-questions/ 301

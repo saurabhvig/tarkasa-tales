@@ -17,7 +17,7 @@ import ActivityCard from '../../components/ActivityCard.astro';
 import { SITE } from '../../site.config';
 
 export async function getStaticPaths() {
-  const editions = await getCollection('editions', (e) => e.data.status === 'forthcoming');
+  const editions = await getCollection('editions', (e) => e.data.status === 'forthcoming' && !e.data.book);
   return editions.map((e) => ({ params: { slug: e.id }, props: { edition: e } }));
 }
 const { edition: e } = Astro.props;
@@ -42,7 +42,7 @@ const ld = {
   mainEntity: { '@type': 'ItemList', name: `Stories in ${d.title}`, itemListElement: books.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(bookUrl(b), SITE.url).href, name: b.data.title })) },
 };
 ---
-<BaseLayout title={`${d.title}: Three-Story Picture Book (Ages ${d.ageMin}–${d.ageMax})`} description={d.seoDescription ?? d.summary} jsonLd={ld}>
+<BaseLayout title={`${d.title}: ${d.includes.length}-Story Picture Book (Ages ${d.ageMin}–${d.ageMax})`} description={d.seoDescription ?? d.summary} jsonLd={ld}>
   <section class="bg-lavender-soft text-plum-deep">
     <div class="container-site grid items-center gap-10 py-10 lg:grid-cols-[1.1fr_1fr] lg:py-14">
       <div class="flex flex-col gap-5">
@@ -71,7 +71,7 @@ const ld = {
       <h2 id="learn" class="text-[2.1rem]">What children will take away</h2>
       <div class="grid gap-5 md:grid-cols-3">
         <div class="flex flex-col gap-3 rounded-[var(--radius-card)] bg-white p-6">
-          <h3 class="font-sans text-sm font-extrabold uppercase tracking-[0.1em]">Three scientists</h3>
+          <h3 class="font-sans text-sm font-extrabold uppercase tracking-[0.1em]">The scientists</h3>
           <ul class="prose-tt">{who.map(([, o]) => <li>{o}</li>)}</ul>
         </div>
         <div class="flex flex-col gap-3 rounded-[var(--radius-card)] bg-mint-soft p-6 text-plum-deep">
