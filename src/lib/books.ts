@@ -93,7 +93,7 @@ export function amazonLinks(b: Book) {
     // An Attribution tag link (eligible stores only) wins; otherwise the store's own link.
     const url = tags[s.key] ?? custom[s.key] ?? auto;
     // For statistics: which edition the link opens, and whether it carries an Amazon Attribution tag.
-    const format = s.kindleOnly || (b.data.formats.length === 1 && b.data.formats[0] === 'Kindle eBook') ? 'kindle' : 'paperback';
+    const format = s.kindleOnly || (b.data.formats.length === 1 && b.data.formats[0] === 'Kindle eBook') || (!!kindleAsin && !!url && url.includes(kindleAsin)) ? 'kindle' : 'paperback';
     const tagged = !!url && /[?&]maas=/.test(url);
     return { ...s, url, format, tagged };
   }).filter((s) => !!s.url) as Array<(typeof AMAZON_STORES)[number] & { url: string; format: 'kindle' | 'paperback'; tagged: boolean }>;

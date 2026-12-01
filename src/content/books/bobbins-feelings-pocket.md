@@ -16,6 +16,10 @@ formats: [Paperback, Kindle eBook]
 asin: "B0HTDZSRDN"            # paperback (KDP Bookshelf, live 1 Dec 2026)
 kindleAsin: "B0H9HYZLVV"      # Kindle eBook (used for Amazon.in)
 isbn: "9798147619230"
+# TEMPORARY (1 Dec 2026): the new paperback isn't showing on Amazon.nl yet, so the Netherlands link opens the Kindle edition.
+# Remove these two lines once the paperback appears on amazon.nl/dp/B0HTDZSRDN.
+amazon:
+  nl: "https://www.amazon.nl/dp/B0H9HYZLVV"
 status: published
 featured: true
 video: /videos/bobbins-feelings-pocket.mp4

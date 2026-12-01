@@ -17,6 +17,10 @@ isbn: "9798147629581"
 formats: [Paperback, Kindle eBook]
 asin: "B0HTFPRDSD"            # paperback (KDP Bookshelf, live 1 Dec 2026)
 kindleAsin: "B0HRC1QY4L"      # Kindle eBook (used for Amazon.in)
+# TEMPORARY (1 Dec 2026): the new paperback isn't showing on Amazon.nl yet, so the Netherlands link opens the Kindle edition.
+# Remove these two lines once the paperback appears on amazon.nl/dp/B0HTFPRDSD.
+amazon:
+  nl: "https://www.amazon.nl/dp/B0HRC1QY4L"
 status: published
 featured: true
 topics: [women-in-science, space-astronomy, nature-animals, physics-discoveries]
