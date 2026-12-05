@@ -17,7 +17,7 @@ const hid = `yt-${placement}`;
       <p class="text-lg">{v.description}</p>
       <p class="text-sm text-ink-soft">The video plays from YouTube. Nothing loads from YouTube until you press play.</p>
       <div class="flex flex-wrap gap-3">
-        {(allLink || videos.length > 1) && <a href="/videos/" class="btn btn-secondary">{allLink ? 'All videos' : 'More videos'}</a>}
+        {(allLink || videos.length > 1) && <a href="/science-facts-for-kids/" class="btn btn-secondary">{allLink ? 'All videos' : 'More videos'}</a>}
         {SITE.social.youtube && <a href={SITE.social.youtube} target="_blank" rel="me noopener" class="btn btn-dark" data-umami-event="youtube-channel" data-umami-event-placement={placement}>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>}
       </div>
     </div>

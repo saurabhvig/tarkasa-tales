@@ -15,3 +15,6 @@
 # The omnibus edition now has its own book page
 /editions/women-who-asked-big-questions/ /books/women-who-asked-big-questions/ 301
 /editions/women-who-asked-big-questions /books/women-who-asked-big-questions/ 301
+# The videos page has a new name (video files under /videos/*.mp4 are not affected)
+/videos/ /science-facts-for-kids/ 301
+/videos /science-facts-for-kids/ 301

@@ -126,3 +126,9 @@ Never send without checking the test on your phone.
 | Umami Cloud (Hobby) | €0 |
 | Brevo (free plan, up to 300 emails a day) | €0 |
 | Google Search Console, Bing, Amazon Attribution, Cloudflare Web Analytics | €0 |
+
+## 8. YouTube videos (Science Facts for Kids page)
+
+1. Save the video's thumbnail as a 16:9 JPG in `src/assets/videos/` (e.g. `why-is-the-sky-blue.jpg`).
+2. Open `src/data/videos.ts` and copy an entry to the **top** of the list (newest first). Fill in `youtubeId` (the part after `youtu.be/`), `title`, `description`, `thumbnail`, and optionally `books` / `collections` whose pages should also show it.
+3. It appears automatically on tarkasatales.com/science-facts-for-kids/; the newest video also shows on the home page.

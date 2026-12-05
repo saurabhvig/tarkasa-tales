@@ -1,5 +1,5 @@
 /**
- * YOUTUBE VIDEOS shown on the website (/videos/, and on the book and collection pages listed for each video).
+ * YOUTUBE VIDEOS shown on the website (/science-facts-for-kids/, the home page (newest), and on the book and collection pages listed for each video).
  * To add a video: put its thumbnail (16:9 JPG) in src/assets/videos/, then copy an entry below.
  * youtubeId is the part after youtu.be/ (before any "?"). Newest first.
  * Nothing loads from YouTube until a visitor presses play.

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Sparkle from '../components/Sparkle.astro';
+import YouTubeVideo from '../components/YouTubeVideo.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { VIDEOS } from '../data/videos';
+import { SITE } from '../site.config';
+const description = 'Science facts for kids aged 4–8: short, friendly videos with Bobbin the fox that answer big questions like why we don’t fall off the Earth.';
+---
+<BaseLayout title="Science Facts for Kids: Videos (Ages 4–8)" description={description}>
+  <section class="bg-lavender-soft text-plum-deep">
+    <div class="container-site flex flex-col gap-4 py-12 lg:py-16">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Science Facts for Kids' }]} onColor />
+      <p class="text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center gap-2"><Sparkle size={16} color="#C9575C" /> Videos</p>
+      <h1 class="text-5xl sm:text-6xl max-w-3xl !text-plum-deep">Science Facts for Kids: Videos</h1>
+      <p class="max-w-2xl text-lg sm:text-xl">Short, friendly science videos for ages 4–8. Bobbin the fox asks a big question, and we find the answer together. New videos are added here as soon as they are on our YouTube channel.</p>
+      {SITE.social.youtube && <a href={SITE.social.youtube} target="_blank" rel="me noopener" class="btn btn-dark self-start" data-umami-event="youtube-channel" data-umami-event-placement="science-facts-page">Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>}
+    </div>
+  </section>
+  <div class="container-site flex flex-col gap-14 py-12">
+    <ul class="grid gap-8 md:grid-cols-2">
+      {VIDEOS.map((v) => (
+        <li class="flex flex-col gap-3">
+          <YouTubeVideo video={v} placement="science-facts-page" sizes="(min-width: 768px) 46vw, 92vw" />
+          {v.series && <p class="eyebrow">{v.series}</p>}
+          <h2 class="text-2xl">{v.title}</h2>
+          <p>{v.description}</p>
+          <a href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener" class="font-extrabold self-start" data-umami-event="youtube-watch" data-umami-event-video={v.id}>Watch on YouTube <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="text-sm text-ink-soft">Videos play from YouTube, and nothing loads from YouTube until you press play. Watching with your child is always the best way. See our <a href="/privacy/">Privacy Policy</a>.</p>
+    <NewsletterSignup id="videos-signup" source="videos" compact />
+  </div>
+</BaseLayout>
