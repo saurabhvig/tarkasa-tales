@@ -17,6 +17,8 @@ import {
   getVisibleEditions, getTopicsInUse, getResources, SERIES_COLORS, bookUrl, coverAlt, collectionUrl,
 } from '../../lib/books';
 import { SITE } from '../../site.config';
+import VideoFeature from '../../components/VideoFeature.astro';
+import { videosForCollection } from '../../data/videos';
 
 export async function getStaticPaths() {
   return (await getActiveCollections()).map((collection) => ({ params: { slug: collection.id }, props: { collection } }));
@@ -151,6 +153,8 @@ const ld = [
         </section>
       )}
     </div>
+
+    <VideoFeature videos={videosForCollection(c.id)} placement="collection-page" />
 
     <section aria-labelledby="other-collections" class="flex flex-col gap-6">
       <h2 id="other-collections" class="text-[2.1rem]">Explore other collections</h2>

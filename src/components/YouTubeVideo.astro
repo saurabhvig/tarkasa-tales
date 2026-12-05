@@ -1,0 +1,43 @@
+---
+// A YouTube video that loads nothing from YouTube until the visitor presses play.
+// Shows our own self-hosted thumbnail; on click it swaps in YouTube's privacy-enhanced player (youtube-nocookie.com).
+// Without JavaScript the picture is simply a link to the video on YouTube.
+import { Image } from 'astro:assets';
+import type { Video } from '../data/videos';
+interface Props { video: Video; placement: string; sizes?: string }
+const { video: v, placement, sizes = '(min-width: 1024px) 560px, 92vw' } = Astro.props;
+const label = `Play the video: ${v.series ? `${v.series}: ` : ''}${v.title}`;
+---
+<div class="yt-video relative aspect-video w-full overflow-hidden rounded-2xl bg-plum-deep shadow-[0_12px_24px_rgba(46,33,64,0.18)]" data-yt={v.youtubeId} data-yt-id={v.id} data-yt-placement={placement} data-yt-title={v.title}>
+  <a href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener" class="yt-open group absolute inset-0 block">
+    <Image src={v.thumbnail} alt="" widths={[400, 800]} sizes={sizes} class="h-full w-full object-cover transition group-hover:scale-[1.02] motion-reduce:group-hover:scale-100" />
+    <span class="absolute inset-0 flex items-center justify-center bg-plum-deep/10 transition group-hover:bg-plum-deep/25" aria-hidden="true">
+      <span class="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-cream/95 text-plum shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition group-hover:scale-110 group-hover:bg-yellow motion-reduce:group-hover:scale-100">
+        <svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"></path></svg>
+      </span>
+    </span>
+    <span class="sr-only">{label}</span>
+  </a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-video[data-yt]').forEach((box) => {
+    const link = box.querySelector<HTMLAnchorElement>('.yt-open');
+    if (!link) return;
+    link.removeAttribute('target');
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+      f.title = box.dataset.ytTitle || 'YouTube video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.className = 'absolute inset-0 h-full w-full border-0';
+      box.replaceChildren(f);
+      f.focus();
+      try { (window as any).umami?.track('video-play', { video: box.dataset.ytId, placement: box.dataset.ytPlacement }); } catch { /* statistics are optional */ }
+    });
+  });
+</script>

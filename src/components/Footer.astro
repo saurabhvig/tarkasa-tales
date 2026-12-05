@@ -25,6 +25,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/books/">All books</a>
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/topics/">Books by topic</a>
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/activities/">Free Resources</a>
+        <a class="text-cream no-underline hover:underline hover:text-cream" href="/videos/">Videos</a>
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/learning-club/">Learning Club</a>
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/coming-soon/">Coming soon</a>
         <a class="text-cream no-underline hover:underline hover:text-cream" href="/gifts/">Gift ideas</a>
@@ -42,7 +43,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
           ? <a class="text-cream hover:text-cream break-all" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
           : <a class="text-cream no-underline hover:underline hover:text-cream" href="/contact/">Contact page</a>}
         {socials.map(([k, url]) => (
-          <a class="inline-flex items-center gap-2 text-cream no-underline hover:underline hover:text-cream" href={url} rel="me noopener" target="_blank">{k === 'instagram' && <Fragment set:html={`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>`} />}{k === 'instagram' ? '@tarkasatales on Instagram' : label(k)}<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="inline-flex items-center gap-2 text-cream no-underline hover:underline hover:text-cream" href={url} rel="me noopener" target="_blank">{k === 'instagram' && <Fragment set:html={`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>`} />}{k === 'youtube' && <Fragment set:html={`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg>`} />}{k === 'instagram' ? '@tarkasatales on Instagram' : k === 'youtube' ? 'Tarkasa Tales on YouTube' : label(k)}<span class="sr-only"> (opens in a new tab)</span></a>
         ))}
       </div>
     </div>

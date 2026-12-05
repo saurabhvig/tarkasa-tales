@@ -31,7 +31,7 @@ export const SITE = {
     instagram: 'https://www.instagram.com/tarkasatales/',
     pinterest: '',
     facebook: '',
-    youtube: '',
+    youtube: 'https://www.youtube.com/@Tarkasatales',
   },
 
   /**
@@ -46,7 +46,7 @@ export const SITE = {
   },
 
   /** The date the Privacy Policy was last updated. */
-  privacyUpdated: '2026-11-27',
+  privacyUpdated: '2026-12-05',
 
   /**
    * VISITOR STATISTICS (Umami Cloud, EU region, no cookies).

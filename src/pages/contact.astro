@@ -31,6 +31,13 @@ const reasons = [
           <span class="sr-only"> (opens in a new tab)</span>
         </a>
       )}
+      {SITE.social.youtube && (
+        <a href={SITE.social.youtube} target="_blank" rel="me noopener" class="flex items-center gap-4 rounded-[var(--radius-card)] bg-lavender-soft p-5 no-underline hover:underline">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-plum"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg></span>
+          <span class="flex flex-col"><span class="font-display text-xl font-semibold text-plum">Watch Tarkasa Tales on YouTube</span><span class="text-ink">Short science videos for kids with Bobbin the fox.</span></span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
       <p class="text-[0.9375rem] text-ink-soft">We only use your email to reply to you. See our <a href="/privacy/" class="font-bold">Privacy Policy</a>. Children: please ask a grown-up to write to us for you.</p>
     </div>
     <div class="flex flex-col gap-4">
