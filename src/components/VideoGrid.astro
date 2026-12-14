@@ -1,0 +1,19 @@
+---
+// A row of YouTube videos with titles (Bobbin's World and the Science Facts page). The intro video is labelled "Start here".
+import YouTubeVideo from './YouTubeVideo.astro';
+import type { Video } from '../data/videos';
+interface Props { videos: Video[]; placement: string; headingLevel?: 'h2' | 'h3' }
+const { videos, placement, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<ul class="grid gap-8 md:grid-cols-2">
+  {videos.map((v) => (
+    <li class="flex flex-col gap-3">
+      <YouTubeVideo video={v} placement={placement} sizes="(min-width: 768px) 46vw, 92vw" />
+      <p class="eyebrow">{v.intro ? 'Start here · Meet Bobbin' : v.series ?? 'Video'}</p>
+      <H class="text-2xl">{v.title}</H>
+      <p>{v.description}</p>
+      <a href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener" class="self-start font-extrabold" data-umami-event="youtube-watch" data-umami-event-video={v.id} data-umami-event-placement={placement}>Watch on YouTube <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </li>
+  ))}
+</ul>

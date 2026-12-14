@@ -17,7 +17,7 @@ import {
   getVisibleEditions, getTopicsInUse, getResources, SERIES_COLORS, bookUrl, coverAlt, collectionUrl,
 } from '../../lib/books';
 import { SITE } from '../../site.config';
-import VideoFeature from '../../components/VideoFeature.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
 import { videosForCollection } from '../../data/videos';
 
 export async function getStaticPaths() {
@@ -86,6 +86,22 @@ const ld = [
   </section>
 
   <div class="container-site flex flex-col gap-16 py-14">
+    {videosForCollection(c.id).length > 0 && (
+      <section aria-labelledby="watch" class="flex flex-col gap-6 rounded-[var(--radius-panel)] bg-white p-5 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <p class="eyebrow">Watch on YouTube</p>
+            <h2 id="watch" class="text-[2.1rem]">Watch Bobbin</h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/science-facts-for-kids/" class="btn btn-secondary">All science videos</a>
+            {SITE.social.youtube && <a href={SITE.social.youtube} target="_blank" rel="me noopener" class="btn btn-dark" data-umami-event="youtube-channel" data-umami-event-placement="collection-page">Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>}
+          </div>
+        </div>
+        <VideoGrid videos={videosForCollection(c.id)} placement="collection-page" />
+        <p class="text-sm text-ink-soft">Videos play from YouTube. Nothing loads from YouTube until you press play.</p>
+      </section>
+    )}
     {newest && (
       <section aria-labelledby="newest" class="flex flex-col gap-5">
         <div class="flex flex-col gap-1">
@@ -153,8 +169,6 @@ const ld = [
         </section>
       )}
     </div>
-
-    <VideoFeature videos={videosForCollection(c.id)} placement="collection-page" />
 
     <section aria-labelledby="other-collections" class="flex flex-col gap-6">
       <h2 id="other-collections" class="text-[2.1rem]">Explore other collections</h2>

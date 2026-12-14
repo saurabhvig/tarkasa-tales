@@ -17,7 +17,7 @@ import Planet from '../components/Planet.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import AboutCreator from '../components/AboutCreator.astro';
 import VideoFeature from '../components/VideoFeature.astro';
-import { VIDEOS } from '../data/videos';
+import { introVideo } from '../data/videos';
 import {
   type Book, getAllCollections, getBooksInCollection, getVisibleEditions, getTopicsInUse, getQualitiesInUse, topicHref,
 } from '../lib/books';
@@ -108,6 +108,9 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     </div>
   </section>
 
+  <!-- MEET BOBBIN (intro video) -->
+  {introVideo && <div class="container-site pb-16"><VideoFeature videos={[introVideo]} placement="home" allLink /></div>}
+
   <!-- COLLECTIONS -->
   <section aria-labelledby="collections" class="container-site flex flex-col gap-7 pb-16">
     <SectionHeading eyebrow="Explore" title="Our collections" id="collections" linkHref="/collections/" linkLabel="All collections" />
@@ -171,9 +174,6 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       ))}
     </ul>
   </section>
-
-  <!-- LATEST YOUTUBE VIDEO -->
-  <div class="container-site pb-16"><VideoFeature videos={VIDEOS} placement="home" allLink /></div>
 
   <!-- FREE RESOURCES -->
   <section aria-labelledby="activities" class="container-site pb-16">

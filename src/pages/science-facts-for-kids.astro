@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Sparkle from '../components/Sparkle.astro';
-import YouTubeVideo from '../components/YouTubeVideo.astro';
+import VideoGrid from '../components/VideoGrid.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
-import { VIDEOS } from '../data/videos';
+import { orderedVideos } from '../data/videos';
 import { SITE } from '../site.config';
 const description = 'Science facts for kids aged 4–8: short, friendly videos with Bobbin the fox that answer big questions like why we don’t fall off the Earth.';
 ---
@@ -19,17 +19,7 @@ const description = 'Science facts for kids aged 4–8: short, friendly videos w
     </div>
   </section>
   <div class="container-site flex flex-col gap-14 py-12">
-    <ul class="grid gap-8 md:grid-cols-2">
-      {VIDEOS.map((v) => (
-        <li class="flex flex-col gap-3">
-          <YouTubeVideo video={v} placement="science-facts-page" sizes="(min-width: 768px) 46vw, 92vw" />
-          {v.series && <p class="eyebrow">{v.series}</p>}
-          <h2 class="text-2xl">{v.title}</h2>
-          <p>{v.description}</p>
-          <a href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener" class="font-extrabold self-start" data-umami-event="youtube-watch" data-umami-event-video={v.id}>Watch on YouTube <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
-        </li>
-      ))}
-    </ul>
+    <VideoGrid videos={orderedVideos()} placement="science-facts-page" headingLevel="h2" />
     <p class="text-sm text-ink-soft">Videos play from YouTube, and nothing loads from YouTube until you press play. Watching with your child is always the best way. See our <a href="/privacy/">Privacy Policy</a>.</p>
     <NewsletterSignup id="videos-signup" source="videos" compact />
   </div>
