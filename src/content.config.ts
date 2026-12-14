@@ -46,6 +46,8 @@ const collectionsCollection = defineCollection({
       /** A picture from one of the books for the top of the collection page (optional). */
       heroImage: image().optional(),
       heroAlt: z.string().optional(),
+      /** Show the published book covers in the page header instead of heroImage. */
+      heroCovers: z.boolean().optional(),
       /** Three to five short points: what children gain from this collection. */
       benefits: z.array(z.string()).max(5).default([]),
       /** Heading used for the printables box on the collection page, e.g. "Free science printables". */

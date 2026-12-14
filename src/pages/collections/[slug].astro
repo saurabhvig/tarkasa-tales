@@ -79,7 +79,15 @@ const ld = [
           {printables.length > 0 && <li class="pill bg-white !text-[0.9375rem]">Free printables</li>}
         </ul>
       </div>
-      {c.data.heroImage && (
+      {c.data.heroCovers && published.length > 0 ? (
+        <ul class="flex items-center justify-center py-4" aria-label={`Books in ${c.data.title}`}>
+          {published.slice(0, 3).map((b, i) => (
+            <li class:list={['w-[46%] max-w-[17rem] transition hover:z-10 hover:scale-[1.03] motion-reduce:hover:scale-100', i % 2 === 0 ? '-rotate-3' : 'rotate-3 -ml-6 mt-10', i === 2 && '-ml-6']}>
+              <a href={bookUrl(b)} class="block"><Image src={b.data.cover} alt={coverAlt(b)} widths={[320, 480, 640]} sizes="(min-width: 1024px) 272px, 46vw" loading="eager" class="aspect-square w-full rounded-2xl border-[6px] border-white object-cover shadow-[0_20px_40px_rgba(46,33,64,0.22)]" /></a>
+            </li>
+          ))}
+        </ul>
+      ) : c.data.heroImage && (
         <Image src={c.data.heroImage} alt={c.data.heroAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 1024px) 560px, 92vw" loading="eager" class="w-full rounded-[var(--radius-panel)] border-8 border-white shadow-[0_20px_40px_rgba(46,33,64,0.18)]" />
       )}
     </div>

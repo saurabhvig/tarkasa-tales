@@ -6,8 +6,7 @@ color: yellow
 order: 1
 ageMin: 4
 ageMax: 8
-heroImage: ../../assets/samples/bobbin-1.jpg
-heroAlt: "Inside page from Bobbin and the Wobble Bridge: Bobbin the fox and her friends by the river"
+heroCovers: true
 benefits:
   - "Words for big feelings such as worry, anger, sadness and jealousy"
   - "Simple things to try when a feeling gets big, practised together"
