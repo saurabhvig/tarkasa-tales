@@ -177,8 +177,9 @@ newsletter = page('This month: the Great Drop Test, a feather on the Moon, two n
            'Both are out now in paperback and Kindle.', 16) +
          button(utm('/books/bobbins-feelings-pocket/', c), 'See Bobbin’s Feelings Pocket', C['yellow'], C['deep']) + p('&nbsp;', 6) +
          button(utm('/books/women-who-asked-big-questions/', c), 'See Women Who Asked Big Questions', C['yellow'], C['deep']) + p('&nbsp;', 8) +
-         p('<strong>Coming soon:</strong> <strong>Shiva and the River from the Sky</strong> and <strong>Shabari’s Forest Welcome</strong>, two tales from the Ramayana. '
-           'We’ll tell you here first when they’re ready.', 16), C['lav_soft']),
+         p('<strong>Also new:</strong> <strong>Shiva and the River from the Sky</strong>, a tale from the Ramayana, is out now in paperback and Kindle. '
+           '<strong>Coming soon:</strong> <strong>Shabari’s Forest Welcome</strong>. We’ll tell you here first when it’s ready.', 16) +
+         button(utm('/books/shiva-river-from-sky/', c), 'See Shiva and the River from the Sky', C['yellow'], C['deep']), C['lav_soft']),
     card(kicker('Read next') + h('Two books about falling apples and faraway moons', 22) + books_row([
         (f'{IMG}/cover-isaac-newton.jpg', 'Isaac Newton', 'A falling apple, a big question, and the idea of gravity.', utm('/books/isaac-newton/', c)),
         (f'{IMG}/cover-galileo-galilei.jpg', 'Galileo Galilei', 'Look, measure, then look again: the Moon has mountains!', utm('/books/galileo-galilei/', c))])),

@@ -13,8 +13,14 @@ ageMin: 4
 ageMax: 8
 language: English
 pageCount: 26
-formats: [Paperback]
-status: coming-soon
+formats: [Paperback, Kindle eBook]
+asin: "B0HW7SL4R4"          # paperback (KDP Bookshelf, 15 Dec 2026)
+kindleAsin: "B0HW7FQXBW"    # Kindle eBook
+status: published
+# TEMPORARY: new paperbacks take a few days to appear on amazon.nl, so .nl links to the Kindle edition for now.
+# Remove these two lines once amazon.nl/dp/B0HW7SL4R4 shows the paperback.
+amazon:
+  nl: "https://www.amazon.nl/dp/B0HW7FQXBW"
 featured: true
 video: /videos/shiva-river-from-sky.mp4
 videoDescription: "Pictures from the book show King Bhagiratha balancing on one toe, Lord Shiva catching the river Ganga in his hair and the sage Jahnu drinking up the whole river, ending with Ask kindly. Wait patiently. Keep going!"
