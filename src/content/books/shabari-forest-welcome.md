@@ -12,8 +12,14 @@ ageMin: 4
 ageMax: 8
 language: English
 pageCount: 26
-formats: [Paperback]
-status: coming-soon
+formats: [Paperback, Kindle eBook]
+asin: "B0HW8TJHQ6"          # paperback (KDP Bookshelf, 16 Dec 2026)
+kindleAsin: "B0HTSP54S8"    # Kindle eBook
+status: published
+# TEMPORARY: new paperbacks take a few days to appear on amazon.nl, so .nl links to the Kindle edition for now.
+# Remove these two lines once amazon.nl/dp/B0HW8TJHQ6 shows the paperback.
+amazon:
+  nl: "https://www.amazon.nl/dp/B0HTSP54S8"
 featured: true
 video: /videos/shabari-forest-welcome.mp4
 videoDescription: "Pictures from the book show Shabari sweeping the forest path, picking fruit by the lake and welcoming Rama and Lakshmana with a basket of the sweetest fruits, ending with Sweep the path. Pick the fruit. Be ready!"
